@@ -1,0 +1,17 @@
+[build]
+  # Specify the directory where your function source code resides
+  functions = "netlify/functions"
+  # Specify the publish directory (where any static files would go,
+  # but since we render HTML in Flask, this isn't crucial for this app)
+  publish = "dist"
+
+[functions]
+  # Specify the Python version Netlify should use for the build environment
+  python_runtime = "python3.10"
+
+# This redirects all incoming traffic to the Netlify function handler
+# It maps the root path (/) to your 'main' function.
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/main/:splat"
+  status = 200
